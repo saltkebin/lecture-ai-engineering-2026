@@ -14,7 +14,13 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
+- 取り組んだレベル：基礎
 - やったこと：
+  - `app/mcp_server.py` に `server.tool()(tools.get_lecture_summary)` を追加した。
+  - エージェント側の設定とコードは変更せず、ツール一覧と第2回の要点の呼び出しを確認した。
 - 結果：
+  - `--list-tools` に `glossary_get_lecture_summary` が表示された。
+  - 「第2回では何を学びますか？」の実行で、`glossary_get_lecture_summary({'lecture': 2})` が呼ばれ、`[tool return]` に第2回の要点が返った。
+  - `uv run pytest -q` は `21 passed` を確認した。
 - 気づき・疑問：
+  - MCP サーバー側でツールを公開すると、エージェント側を変更しなくても起動時に一覧へ反映されることを確認できた。
